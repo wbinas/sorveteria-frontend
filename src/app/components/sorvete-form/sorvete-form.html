@@ -1,0 +1,93 @@
+<div class="modal-overlay" (click)="fechar()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <!-- Cabeçalho -->
+    <div class="modal-header">
+      <h2>{{ modoEdicao ? '✏️ Editar Sorvete' : '➕ Novo Sorvete' }}</h2>
+      <button class="btn-fechar" (click)="fechar()">✕</button>
+    </div>
+
+    <!-- Formulário -->
+    <form (ngSubmit)="salvar()" class="formulario">
+      
+      <!-- Erro -->
+      <div *ngIf="erro" class="erro-mensagem">
+        ❌ {{ erro }}
+      </div>
+
+      <!-- Campo Sabor -->
+      <div class="campo">
+        <label for="sabor">Sabor *</label>
+        <input 
+          type="text" 
+          id="sabor" 
+          name="sabor"
+          [(ngModel)]="sorvete.sabor"
+          placeholder="Ex: Chocolate, Morango..."
+          required
+        >
+      </div>
+
+      <!-- Campo Preço -->
+      <div class="campo">
+        <label for="preco">Preço (R$) *</label>
+        <input 
+          type="number" 
+          id="preco" 
+          name="preco"
+          [(ngModel)]="sorvete.preco"
+          placeholder="0.00"
+          step="0.01"
+          min="0"
+          required
+        >
+      </div>
+
+      <!-- Campo Descrição -->
+      <div class="campo">
+        <label for="descricao">Descrição *</label>
+        <textarea 
+          id="descricao" 
+          name="descricao"
+          [(ngModel)]="sorvete.descricao"
+          placeholder="Descreva o sorvete..."
+          rows="3"
+          required
+        ></textarea>
+      </div>
+
+      <!-- Campo Em Estoque -->
+      <div class="campo-checkbox">
+        <input 
+          type="checkbox" 
+          id="emEstoque" 
+          name="emEstoque"
+          [(ngModel)]="sorvete.emEstoque"
+        >
+        <label for="emEstoque">Em estoque</label>
+      </div>
+
+      <!-- Botões -->
+      <div class="acoes">
+        <button 
+          type="button" 
+          class="btn-cancelar" 
+          (click)="fechar()"
+          [disabled]="enviando"
+        >
+          Cancelar
+        </button>
+        
+        <button 
+          type="submit" 
+          class="btn-salvar"
+          [disabled]="enviando"
+        >
+          {{ enviando ? '⏳ Salvando...' : (modoEdicao ? '💾 Atualizar' : '➕ Criar') }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,164 @@
+<!-- Mostrar Lista OU Dashboard -->
+
+<!-- ============================================ -->
+<!-- LISTA DE SORVETES -->
+<!-- ============================================ -->
+<div *ngIf="!mostrarDashboard">
+  <div class="container">
+    <h1>🍦 Sorveteria CloudIce</h1>
+    <p class="subtitle">Os melhores sorvetes da nuvem!</p>
+
+    <!-- Botão Dashboard -->
+    <div class="nav-dashboard">
+      <button class="btn-dashboard" (click)="irParaDashboard()">
+        📊 Ver Dashboard
+      </button>
+    </div>
+
+    <!-- SEÇÃO DE FILTROS -->
+    <div class="filtros-container">
+      
+      <!-- Busca por sabor -->
+      <div class="busca">
+        <input 
+          type="text" 
+          placeholder="🔍 Buscar por sabor..."
+          [(ngModel)]="termoBusca"
+          (ngModelChange)="aplicarFiltros()"
+          class="input-busca"
+        >
+      </div>
+
+      <!-- Filtros -->
+      <div class="filtros-linha">
+        
+        <!-- Filtro de estoque -->
+        <div class="filtro-grupo">
+          <label>Estoque:</label>
+          <select 
+            [(ngModel)]="filtroEstoque" 
+            (ngModelChange)="aplicarFiltros()"
+            class="select-filtro"
+          >
+            <option value="todos">📦 Todos</option>
+            <option value="estoque">✅ Em estoque</option>
+            <option value="sem-estoque">❌ Sem estoque</option>
+          </select>
+        </div>
+
+        <!-- Filtro de preço -->
+        <div class="filtro-grupo">
+          <label>Preço:</label>
+          <div class="filtro-preco">
+            <input 
+              type="number" 
+              placeholder="Min"
+              [(ngModel)]="precoMin"
+              (ngModelChange)="aplicarFiltros()"
+              class="input-preco"
+              min="0"
+            >
+            <span>até</span>
+            <input 
+              type="number" 
+              placeholder="Max"
+              [(ngModel)]="precoMax"
+              (ngModelChange)="aplicarFiltros()"
+              class="input-preco"
+              min="0"
+            >
+          </div>
+        </div>
+
+        <!-- Botão limpar -->
+        <button class="btn-limpar" (click)="limparFiltros()">
+          🔄 Limpar Filtros
+        </button>
+
+      </div>
+
+      <!-- Contador de resultados -->
+      <div class="contador-resultados">
+        📊 Mostrando <strong>{{ sorvetesFiltrados.length }}</strong> de <strong>{{ sorvetes.length }}</strong> sorvetes
+      </div>
+
+    </div>
+
+    <!-- Botão Adicionar -->
+    <button class="btn-adicionar" (click)="abrirFormularioNovo()">
+      ➕ Adicionar Novo Sorvete
+    </button>
+
+    <!-- Loading -->
+    <div *ngIf="carregando" class="loading">
+      <p>⏳ Carregando sorvetes...</p>
+    </div>
+
+    <!-- Erro -->
+    <div *ngIf="erro" class="erro">
+      <p>❌ {{ erro }}</p>
+      <button (click)="carregarSorvetes()">🔄 Tentar Novamente</button>
+    </div>
+
+    <!-- Lista de Sorvetes -->
+    <div *ngIf="!carregando && !erro" class="sorvetes-grid">
+      
+      <!-- Mensagem se não tiver sorvetes -->
+      <div *ngIf="sorvetesFiltrados.length === 0 && sorvetes.length === 0" class="vazio">
+        <h2>😢 Nenhum sorvete cadastrado</h2>
+        <p>Clique no botão acima para adicionar o primeiro!</p>
+      </div>
+
+      <!-- Mensagem se filtros não retornaram resultados -->
+      <div *ngIf="sorvetesFiltrados.length === 0 && sorvetes.length > 0" class="vazio">
+        <h2>🔍 Nenhum sorvete encontrado</h2>
+        <p>Tente ajustar os filtros ou limpar a busca.</p>
+        <button class="btn-limpar-inline" (click)="limparFiltros()">
+          🔄 Limpar Filtros
+        </button>
+      </div>
+
+      <!-- Card para cada sorvete -->
+      <div *ngFor="let sorvete of sorvetesFiltrados" class="sorvete-card">
+        
+        <div class="badge" [ngClass]="sorvete.emEstoque ? 'em-estoque' : 'sem-estoque'">
+          {{ sorvete.emEstoque ? '✅ Em Estoque' : '❌ Sem Estoque' }}
+        </div>
+
+        <h2>🍦 {{ sorvete.sabor }}</h2>
+        <p class="descricao">{{ sorvete.descricao }}</p>
+        <p class="preco">R$ {{ sorvete.preco.toFixed(2) }}</p>
+
+        <div class="acoes">
+          <button class="btn-editar" (click)="abrirFormularioEditar(sorvete)">
+            ✏️ Editar
+          </button>
+          <button class="btn-deletar" (click)="deletarSorvete(sorvete.id)">
+            🗑️ Deletar
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Formulário -->
+  <app-sorvete-form
+    *ngIf="mostrarFormulario"
+    [sorveteParaEditar]="sorveteParaEditar"
+    (formularioFechado)="fecharFormulario()"
+    (sorveteSalvo)="aoSalvarSorvete()"
+  ></app-sorvete-form>
+</div>
+
+<!-- ============================================ -->
+<!-- DASHBOARD -->
+<!-- ============================================ -->
+<div *ngIf="mostrarDashboard">
+  <div class="dashboard-wrapper">
+    <button class="btn-voltar" (click)="voltarParaLista()">
+      ⬅️ Voltar para Lista
+    </button>
+    <app-dashboard></app-dashboard>
+  </div>
+</div>
