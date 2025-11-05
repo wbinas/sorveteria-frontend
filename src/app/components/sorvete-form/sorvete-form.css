@@ -200,4 +200,133 @@
   .acoes button {
     width: 100%;
   }
+
+  /* === UPLOAD DE IMAGEM === */
+
+.campo-imagem {
+  margin-bottom: 25px;
+}
+
+.campo-imagem > label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Preview da imagem */
+.preview-container {
+  position: relative;
+  border: 2px dashed #667eea;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  background: #f8f9ff;
+}
+
+.preview-imagem {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-remover-imagem {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-remover-imagem:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+}
+
+/* Container de upload */
+.upload-container {
+  position: relative;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  background: #fafafa;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.upload-container:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.upload-icon {
+  font-size: 3em;
+  opacity: 0.6;
+}
+
+.upload-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.upload-text strong {
+  color: #667eea;
+  font-size: 1.1em;
+}
+
+.upload-text span {
+  color: #999;
+  font-size: 0.9em;
+}
+
+.upload-info {
+  color: #999;
+  font-size: 0.85em;
+}
+
+.file-input {
+  display: none;
+}
+
+/* Loading upload */
+.upload-loading {
+  text-align: center;
+  padding: 20px;
+  color: #667eea;
+  font-weight: 600;
+  background: #f8f9ff;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .preview-imagem {
+    max-height: 200px;
+  }
+
+  .upload-container {
+    padding: 30px 15px;
+  }
+
+  .upload-icon {
+    font-size: 2.5em;
+  }
+}
 }

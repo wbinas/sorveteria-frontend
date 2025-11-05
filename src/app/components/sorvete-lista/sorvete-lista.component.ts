@@ -28,6 +28,12 @@ export class SorveteListaComponent implements OnInit {
   precoMin: number = 0;
   precoMax: number = 1000;
 
+  // ← ADICIONAR propriedades de paginação:
+  paginaAtual: number = 1;
+  itensPorPagina: number = 6;
+  totalPaginas: number = 1;
+  sorvetesPaginados: Sorvete[] = [];
+  
   constructor(private sorveteService: SorveteService) { }
 
   ngOnInit(): void {
@@ -77,6 +83,71 @@ export class SorveteListaComponent implements OnInit {
     );
 
     this.sorvetesFiltrados = resultado;
+
+    // ← ADICIONAR: Recalcular paginação após filtros
+    this.calcularPaginacao();
+
+  }
+
+  // ← ADICIONAR método de paginação:
+  calcularPaginacao(): void {
+    this.totalPaginas = Math.ceil(this.sorvetesFiltrados.length / this.itensPorPagina);
+    
+    // Se a página atual for maior que o total, voltar para página 1
+    if (this.paginaAtual > this.totalPaginas) {
+      this.paginaAtual = 1;
+    }
+    
+    // Se não houver páginas, definir como 1
+    if (this.totalPaginas === 0) {
+      this.totalPaginas = 1;
+    }
+    
+    this.atualizarSorvetesPaginados();
+  }
+  // ← ADICIONAR método para atualizar itens da página:
+  atualizarSorvetesPaginados(): void {
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
+    const fim = inicio + this.itensPorPagina;
+    this.sorvetesPaginados = this.sorvetesFiltrados.slice(inicio, fim);
+  }
+  // ← ADICIONAR métodos de navegação:
+  irParaPagina(pagina: number): void {
+    if (pagina >= 1 && pagina <= this.totalPaginas) {
+      this.paginaAtual = pagina;
+      this.atualizarSorvetesPaginados();
+      window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll para o topo
+    }
+  }
+
+  paginaAnterior(): void {
+    if (this.paginaAtual > 1) {
+      this.irParaPagina(this.paginaAtual - 1);
+    }
+  }
+
+  proximaPagina(): void {
+    if (this.paginaAtual < this.totalPaginas) {
+      this.irParaPagina(this.paginaAtual + 1);
+    }
+  }
+
+      // ← ADICIONAR método para gerar array de páginas:
+  getPaginas(): number[] {
+    return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
+  }
+
+  // ← ADICIONAR método para calcular info da paginação:
+  getInfoPaginacao(): string {
+    if (this.sorvetesFiltrados.length === 0) {
+      return 'Nenhum sorvete encontrado';
+    }
+    
+    const inicio = (this.paginaAtual - 1) * this.itensPorPagina + 1;
+    const fim = Math.min(this.paginaAtual * this.itensPorPagina, this.sorvetesFiltrados.length);
+    const total = this.sorvetesFiltrados.length;
+    
+    return `Mostrando ${inicio}-${fim} de ${total} sorvetes`;
   }
 
   limparFiltros(): void {
@@ -84,6 +155,7 @@ export class SorveteListaComponent implements OnInit {
     this.filtroEstoque = 'todos';
     this.precoMin = 0;
     this.precoMax = 1000;
+    this.paginaAtual = 1;
     this.aplicarFiltros();
   }
 
@@ -130,4 +202,4 @@ export class SorveteListaComponent implements OnInit {
     voltarParaLista(): void {
     this.mostrarDashboard = false;
   }
-}
+} 

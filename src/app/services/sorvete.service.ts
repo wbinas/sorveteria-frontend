@@ -9,6 +9,7 @@ import { Sorvete } from '../models/sorvete.model';
 export class SorveteService {
   
   private apiUrl = 'http://18.217.122.182:8080/api/sorvetes';
+  private uploadUrl = 'http://18.217.122.182:8080/api/upload'; 
 
   constructor(private http: HttpClient) { }
 
@@ -43,5 +44,11 @@ export class SorveteService {
 
   buscarPorPreco(min: number, max: number): Observable<Sorvete[]> {
     return this.http.get<Sorvete[]>(`${this.apiUrl}/preco?min=${min}&max=${max}`);
+  }
+
+  uploadImagem(file: File): Observable<{ url: string }> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<{ url: string }>(`${this.uploadUrl}/imagem`, formData);
   }
 }

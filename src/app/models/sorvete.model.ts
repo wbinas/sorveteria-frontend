@@ -4,4 +4,5 @@ export interface Sorvete {
   preco: number;
   descricao: string;
   emEstoque: boolean;
+  imagemUrl?: string;
 }

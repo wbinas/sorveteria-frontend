@@ -79,7 +79,7 @@
 
       <!-- Contador de resultados -->
       <div class="contador-resultados">
-        📊 Mostrando <strong>{{ sorvetesFiltrados.length }}</strong> de <strong>{{ sorvetes.length }}</strong> sorvetes
+        📊 {{ getInfoPaginacao() }}
       </div>
 
     </div>
@@ -118,9 +118,22 @@
         </button>
       </div>
 
-      <!-- Card para cada sorvete -->
-      <div *ngFor="let sorvete of sorvetesFiltrados" class="sorvete-card">
-        
+      <!-- Card para cada sorvete - MUDANÇA: usar sorvetesPaginados -->
+      <div *ngFor="let sorvete of sorvetesPaginados" class="sorvete-card">        
+
+        <!-- ADICIONAR IMAGEM - NOVO! -->
+        <div class="sorvete-imagem-container">
+          <img 
+            *ngIf="sorvete.imagemUrl" 
+            [src]="sorvete.imagemUrl" 
+            [alt]="sorvete.sabor"
+            class="sorvete-imagem"
+          >
+          <div *ngIf="!sorvete.imagemUrl" class="sorvete-sem-imagem">
+            🍦
+          </div>
+        </div>
+
         <div class="badge" [ngClass]="sorvete.emEstoque ? 'em-estoque' : 'sem-estoque'">
           {{ sorvete.emEstoque ? '✅ Em Estoque' : '❌ Sem Estoque' }}
         </div>
@@ -140,6 +153,42 @@
       </div>
 
     </div>
+
+    <!-- PAGINAÇÃO - NOVO! -->
+    <div *ngIf="!carregando && !erro && sorvetesFiltrados.length > 0" class="paginacao-container">
+      
+      <!-- Botão Anterior -->
+      <button 
+        class="btn-paginacao" 
+        (click)="paginaAnterior()"
+        [disabled]="paginaAtual === 1"
+      >
+        ◄ Anterior
+      </button>
+
+      <!-- Números das páginas -->
+      <div class="paginas-numeros">
+        <button
+          *ngFor="let pagina of getPaginas()"
+          class="btn-pagina"
+          [class.ativa]="pagina === paginaAtual"
+          (click)="irParaPagina(pagina)"
+        >
+          {{ pagina }}
+        </button>
+      </div>
+
+      <!-- Botão Próximo -->
+      <button 
+        class="btn-paginacao" 
+        (click)="proximaPagina()"
+        [disabled]="paginaAtual === totalPaginas"
+      >
+        Próximo ►
+      </button>
+
+    </div>
+
   </div>
 
   <!-- Formulário -->

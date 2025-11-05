@@ -357,3 +357,186 @@ h1 {
   color: white;
   transform: translateX(-5px);
 }
+
+/* === PAGINAÇÃO === */
+
+.paginacao-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-paginacao {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.btn-paginacao:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-paginacao:disabled {
+  background: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.paginas-numeros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-pagina {
+  width: 45px;
+  height: 45px;
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-pagina:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-pagina.ativa {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: transparent;
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .paginacao-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .btn-paginacao {
+    width: 100%;
+  }
+
+  .paginas-numeros {
+    width: 100%;
+  }
+
+  .btn-pagina {
+    width: 40px;
+    height: 40px;
+    font-size: 1em;
+  }
+}
+
+/* Animação ao trocar de página */
+.sorvetes-grid {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === IMAGENS NOS CARDS === */
+
+.sorvete-imagem-container {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sorvete-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.sorvete-card:hover .sorvete-imagem {
+  transform: scale(1.05);
+}
+
+.sorvete-sem-imagem {
+  font-size: 5em;
+  opacity: 0.3;
+}
+
+/* Ajustar card para acomodar imagem */
+.sorvete-card {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+  padding: 0; /* ← Mudou de 25px para 0 */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Adicionar padding no conteúdo */
+.sorvete-card h2,
+.sorvete-card .descricao,
+.sorvete-card .preco,
+.sorvete-card .acoes {
+  padding: 0 20px;
+}
+
+.sorvete-card h2 {
+  padding-top: 15px;
+}
+
+.sorvete-card .acoes {
+  padding-bottom: 20px;
+}
+
+.badge {
+  position: absolute;
+  top: 15px; /* ← Ajustar posição sobre a imagem */
+  right: 15px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}

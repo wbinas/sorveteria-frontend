@@ -15,6 +15,43 @@
         ❌ {{ erro }}
       </div>
 
+      <!-- SEÇÃO DE UPLOAD DE IMAGEM - NOVO! -->
+      <div class="campo-imagem">
+        <label>Imagem do Sorvete</label>
+        
+        <!-- Preview da imagem -->
+        <div class="preview-container" *ngIf="previewUrl">
+          <img [src]="previewUrl" alt="Preview" class="preview-imagem">
+          <button type="button" class="btn-remover-imagem" (click)="removerImagem()">
+            🗑️ Remover Imagem
+          </button>
+        </div>
+
+        <!-- Input de arquivo -->
+        <div class="upload-container" *ngIf="!previewUrl">
+          <label for="file-upload" class="upload-label">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">
+              <strong>Clique para selecionar</strong>
+              <span>ou arraste uma imagem</span>
+            </div>
+            <div class="upload-info">PNG, JPG ou GIF (máx. 5MB)</div>
+          </label>
+          <input 
+            id="file-upload" 
+            type="file" 
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            class="file-input"
+          >
+        </div>
+
+        <!-- Loading upload -->
+        <div *ngIf="uploadandoImagem" class="upload-loading">
+          ⏳ Fazendo upload da imagem...
+        </div>
+      </div>
+
       <!-- Campo Sabor -->
       <div class="campo">
         <label for="sabor">Sabor *</label>
@@ -81,7 +118,7 @@
         <button 
           type="submit" 
           class="btn-salvar"
-          [disabled]="enviando"
+          [disabled]="enviando || uploadandoImagem"
         >
           {{ enviando ? '⏳ Salvando...' : (modoEdicao ? '💾 Atualizar' : '➕ Criar') }}
         </button>
